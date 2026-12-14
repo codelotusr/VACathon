@@ -27,16 +27,11 @@ _COMMENT_RE = re.compile(r"//.*?$|/\*.*?\*/", re.S | re.M)
 
 
 def make_parser(lang: str = "c") -> Parser:
-    """
-    lang: "c" or "cpp". Handles both old/new tree-sitter Python APIs.
-    """
-    ts_lang = get_language(lang)
-    try:
-        p = Parser(language=ts_lang)  # type: ignore[arg-type]
-    except TypeError:
-        p = Parser()
-        p.set_language(ts_lang)
-    return p
+    """Configure the C or C++ grammar using the pinned Tree-sitter 0.20 API."""
+    parser = Parser()
+    # This version accepts a language keyword but may leave the parser unset.
+    parser.set_language(get_language(lang))
+    return parser
 
 
 def normalize_code(src: str) -> str:
