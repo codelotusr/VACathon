@@ -5,6 +5,7 @@ description = "Code vulnerability detector using GNN"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "scikit-learn>=1.5,<2",
     "aiohappyeyeballs==2.6.1",
     "aiohttp==3.12.15",
     "aiosignal==1.4.0",
